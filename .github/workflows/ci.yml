@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install runtime test dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dbus
+      - name: Syntax check Python and JS files
+        run: |
+          python3 -m py_compile *.py tests/*.py
+          node --check examples/clash-listener.js plugins/private-usage-panel/hooks/*.js
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
