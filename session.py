@@ -34,6 +34,16 @@ def browser_command(profile):
     ]
 
 
+def rime_engine_ready(run=subprocess.run):
+    result = run(["/usr/bin/ibus", "engine", "rime"], capture_output=True, text=True, timeout=3)
+    if result.returncode == 0:
+        return True
+    # Ubuntu 22.04 ibus 1.5.26 can return exit code 1 when org.freedesktop.portal.IBus
+    # is absent on a private session bus even though the engine switched to rime.
+    current = run(["/usr/bin/ibus", "engine"], capture_output=True, text=True, timeout=3)
+    return current.returncode == 0 and current.stdout.strip() == "rime"
+
+
 def start_rime(stack):
     from gi.repository import Gio
 
@@ -52,8 +62,7 @@ def start_rime(stack):
     for _ in range(60):
         if daemon.poll() is not None:
             break
-        result = subprocess.run(["/usr/bin/ibus", "engine", "rime"], capture_output=True, timeout=3)
-        if result.returncode == 0:
+        if rime_engine_ready():
             # Spawn the panel only after a usable engine is registered.
             stack.enter_context(process(["/usr/libexec/ibus-ui-gtk3"]))
             return

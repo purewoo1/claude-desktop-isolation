@@ -281,7 +281,15 @@ def launch(args, stack, temporary, relay_path):
     chrome = Path("/opt/google/chrome")
     if not (chrome / "chrome").is_file():
         raise RuntimeError("Install Google Chrome for the private browser. See README.")
-    command += ["--ro-bind", str(chrome), str(chrome)]
+    command += [
+        "--ro-bind", str(chrome), str(chrome),
+        "--dir", "/etc/opt", "--dir", "/etc/opt/chrome",
+        "--dir", "/etc/opt/chrome/policies", "--dir", "/etc/opt/chrome/policies/managed",
+        "--ro-bind", str(HERE / "share/chrome-policy.json"),
+        "/etc/opt/chrome/policies/managed/claude-browser.json",
+    ]
+    if Path("/usr/bin/xdg-open").exists():
+        command += ["--ro-bind", str(HERE / "bin/xdg-open"), "/usr/bin/xdg-open"]
     display_server, display, x_socket, auth, title = start_xephyr(stack, temporary, args.resize)
     command += [
         "--ro-bind", str(x_socket), str(x_socket), "--ro-bind", str(auth), "/run/display.auth",

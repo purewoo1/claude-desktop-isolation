@@ -1,0 +1,15 @@
+{
+  "ProxyMode": "fixed_servers",
+  "ProxyServer": "http://127.0.0.1:18080",
+  "ProxyBypassList": "localhost;127.0.0.1;[::1]",
+  "ExtensionInstallBlocklist": ["*"],
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "PasswordManagerEnabled": false,
+  "DnsOverHttpsMode": "off",
+  "QuicAllowed": false,
+  "WebRtcIPHandling": "disable_non_proxied_udp",
+  "MetricsReportingEnabled": false,
+  "BackgroundModeEnabled": false,
+  "DefaultBrowserSettingEnabled": false
+}

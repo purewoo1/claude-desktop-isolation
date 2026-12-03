@@ -13,14 +13,24 @@ def main():
         raise SystemExit("Expected one URL.")
     url = sys.argv[1]
     parsed = urlsplit(url)
-    if parsed.scheme in ("http", "https") and parsed.hostname:
+    scheme = parsed.scheme.lower()
+    if scheme in ("http", "https") and parsed.hostname:
         command = browser_command("auth-browser")
-    elif parsed.scheme == "claude":
+    elif scheme == "claude":
         command = desktop_command()
     else:
         raise SystemExit("Only HTTP(S) and Claude callbacks are accepted.")
-    subprocess.Popen([*command, url], stdin=subprocess.DEVNULL,
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    child = subprocess.Popen(
+        [*command, url],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        close_fds=True,
+    )
+    try:
+        child.wait(timeout=0.7)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 if __name__ == "__main__":
