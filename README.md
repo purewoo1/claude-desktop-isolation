@@ -61,4 +61,6 @@
 
 ## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目的原创内容采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。第 2 条列明的 Anthropic 及相关主体不在授权范围内。
+
+[变更前已按 MIT 发布的版本](https://github.com/purewoo1/claude-desktop-isolation/blob/b0689f6c0349d73c8d20680d4fe2e5b04dc91711/LICENSE) 仍适用原许可。第三方内容保留各自的许可。
